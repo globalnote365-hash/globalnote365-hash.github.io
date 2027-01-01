@@ -167,7 +167,7 @@ section[id],div[id]{scroll-margin-top:74px}
 .rfq-preview{margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .preview-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-70)}
 .preview-head .link-btn{margin:0;padding:8px 10px}
-.rfq-preview pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:13px;line-height:1.68;color:var(--ink);background:var(--white)}
+.rfq-preview pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:13px;line-height:1.68;color:var(--ink);background:var(--white);-webkit-user-select:text;user-select:text}
 .company-box{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .company-box h3{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:21px}
 .company-box dl{margin:0;display:grid;gap:10px}
@@ -259,9 +259,9 @@ section[id],div[id]{scroll-margin-top:74px}
   .mbar-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--ink);color:var(--linen);font-size:14.5px;font-weight:600;text-decoration:none}
 }
 @media (max-width:380px){
-  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cat-desc{display:none}
-  .cat-body h3{font-size:14px}
+  .cat-body h3{font-size:14.5px}
+  .cat-desc{font-size:12px}
+  .cat-body{padding:12px 10px 12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -504,8 +504,8 @@ section[id],div[id]{scroll-margin-top:74px}
         <button class="gal-add" type="button" data-add="g14" aria-pressed="false" aria-label="핑크 플러시 쿠션 견적함에 담기"><span aria-hidden="true">+</span></button>
       </figure>
       <figure class="gal-item">
-        <button class="gal-open" type="button" data-lb-group="gal" data-lb-src="images/g15.jpg" data-lb-alt="하트 모양 골드 시퀸 포인트 쿠션" data-lb-cap="쿠션 컬렉션 15 · 골드 하트 쿠션" data-lb-add="g15" aria-label="골드 하트 쿠션 크게 보기">
-          <img src="images/g15.jpg" alt="하트 모양 골드 시퀸 포인트 쿠션" width="700" height="700" loading="lazy">
+        <button class="gal-open" type="button" data-lb-group="gal" data-lb-src="images/g15.jpg" data-lb-alt="하트 모양 골드 스팽글 포인트 쿠션" data-lb-cap="쿠션 컬렉션 15 · 골드 하트 쿠션" data-lb-add="g15" aria-label="골드 하트 쿠션 크게 보기">
+          <img src="images/g15.jpg" alt="하트 모양 골드 스팽글 포인트 쿠션" width="700" height="700" loading="lazy">
         </button>
         <button class="gal-add" type="button" data-add="g15" aria-pressed="false" aria-label="골드 하트 쿠션 견적함에 담기"><span aria-hidden="true">+</span></button>
       </figure>
@@ -689,7 +689,7 @@ section[id],div[id]{scroll-margin-top:74px}
 
       <div class="rfq-actions">
         <button class="btn btn-primary" id="copyBtn" type="button">견적 문의문 복사하기</button>
-        <a class="btn btn-ghost" id="mailBtn" href="mailto:postmaster@zeal-tex.com?subject=Zeal-Tex%20B2B%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">이메일로 문의</a>
+        <a class="btn btn-ghost" id="mailBtn" href="mailto:postmaster@zeal-tex.com?subject=Zeal-Tex%20B2B%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98" data-mode="mailto">이메일로 문의</a>
       </div>
 
       <div class="rfq-preview" id="previewBox">
@@ -850,8 +850,10 @@ section[id],div[id]{scroll-margin-top:74px}
   function updateText(){
     var text = buildText();
     els.preview.textContent = text;
-    var subj = 'Zeal-Tex B2B 견적 문의' + ((F.company||'').trim() ? ' — ' + (F.company||'').trim() : '');
-    els.mailBtn.setAttribute('href', 'mailto:postmaster@zeal-tex.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text));
+    if(els.mailBtn.getAttribute('data-mode') !== 'prompt'){
+      var subj = 'Zeal-Tex B2B 견적 문의' + ((F.company||'').trim() ? ' — ' + (F.company||'').trim() : '');
+      els.mailBtn.setAttribute('href', 'mailto:postmaster@zeal-tex.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text));
+    }
   }
 
   function updateUI(bump){
@@ -943,10 +945,20 @@ section[id],div[id]{scroll-margin-top:74px}
       navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
     } else { fallback(); }
   }
+  function selectPreview(){
+    try{
+      els.preview.scrollIntoView({behavior:'smooth', block:'center'});
+      var range = document.createRange();
+      range.selectNodeContents(els.preview);
+      var sw = window.getSelection();
+      sw.removeAllRanges();
+      sw.addRange(range);
+    }catch(err){}
+  }
   function doCopy(){
     copyText(buildText(), function(ok){
       if(ok){ toast('견적 문의문을 복사했습니다. 위챗·카카오톡·메일에 붙여넣어 보내세요.'); }
-      else { toast('자동 복사가 안 되면 아래 미리보기 문의문을 길게 눌러 직접 복사해 주세요.'); }
+      else { selectPreview(); toast('아래 미리보기 문의문을 길게 눌러 복사해 주세요.'); }
     });
   }
   els.copyBtn.addEventListener('click', doCopy);
