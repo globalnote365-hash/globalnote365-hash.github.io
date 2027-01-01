@@ -51,6 +51,10 @@ body.no-scroll{overflow:hidden}
 [hidden]{display:none!important}
 section[id],div[id]{scroll-margin-top:74px}
 
+/* ---------- skip link ---------- */
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:999;background:#23211E;color:#FAF8F4;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600}
+.skip:focus{top:8px}
+
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:60;background:rgba(250,248,244,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hdr{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);height:66px;display:flex;align-items:center;gap:18px}
@@ -321,7 +325,7 @@ html[lang|="zh"] .kicker,html[lang|="zh"] .cat-en,html[lang|="zh"] .specs dt{let
 </style>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='8px';this.style.top='8px';this.style.zIndex='999';this.style.background='#23211E';this.style.color='#FAF8F4';this.style.padding='10px 14px';this.style.borderRadius='8px'" onblur="this.style.left='-9999px'">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
 
 <header class="site-header">
   <div class="hdr">
@@ -752,7 +756,7 @@ html[lang|="zh"] .kicker,html[lang|="zh"] .cat-en,html[lang|="zh"] .specs dt{let
 
       <div class="rfq-actions">
         <button class="btn btn-primary" id="copyBtn" type="button" data-i18n="rfq.copy">견적 문의문 복사하기</button>
-        <a class="btn btn-ghost" id="mailBtn" href="mailto:postmaster@zeal-tex.com?subject=Zeal-Tex%20B2B%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98" data-mode="mailto">이메일로 문의</a>
+        <a class="btn btn-ghost" id="mailBtn" href="mailto:postmaster@zeal-tex.com?subject=Zeal-Tex%20B2B%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98" data-mode="mailto" data-i18n="rfq.mail">이메일로 문의</a>
       </div>
 
       <div class="rfq-preview" id="previewBox">
